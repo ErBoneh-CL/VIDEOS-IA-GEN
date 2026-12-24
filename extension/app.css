@@ -1,0 +1,22 @@
+:root { color-scheme:dark; --split:50%; }
+* { box-sizing:border-box; margin:0; }
+body { height:100vh; display:flex; flex-direction:column; background:#15171c; color:#eef0f3; font:14px system-ui,sans-serif; }
+header { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 8px; }
+button { font:inherit; color:#a3aab6; background:none; border:0; border-radius:7px; min-height:32px; padding:0 14px; cursor:pointer; }
+button:hover { color:#fff; }
+:focus-visible { outline:2px solid #fff; outline-offset:-2px; }
+.views { display:flex; gap:2px; padding:2px; background:#20232a; border-radius:9px; }
+.views button { font-weight:600; }
+.views button[aria-pressed=true] { background:#eef0f3; color:#15171c; }
+main { flex:1; min-height:0; display:flex; }
+iframe { border:0; height:100%; min-width:0; background:#0f0f0f; }
+#youtube { width:var(--split); }
+#spotify-pane { flex:1; min-width:0; overflow:hidden; }
+#spotify { width:100%; transform-origin:0 0; display:block; }
+#divider { flex:0 0 8px; cursor:col-resize; background:#20232a; touch-action:none; }
+#divider:hover, #divider:focus-visible { background:#5b6270; }
+/* La web oculta se queda cargada para no perder por dónde ibas */
+[data-view=youtube] #youtube { flex:1; }
+body[data-view=youtube] :is(#divider, #spotify-pane), body[data-view=spotify] :is(#divider, #youtube) { display:none; }
+/* Al arrastrar, las webs no deben quedarse con el ratón */
+.dragging iframe { pointer-events:none; }

@@ -1,16 +1,15 @@
 {
   "manifest_version": 3,
-  "name": "YouTube / Spotify",
-  "version": "1.0",
-  "description": "Salta entre YouTube y Spotify con un botón. Pausa uno y continúa el otro.",
+  "name": "YouTube + Spotify",
+  "version": "2.0",
+  "description": "YouTube y Spotify completos en una sola pantalla.",
   "minimum_chrome_version": "121",
-  "permissions": ["scripting"],
-  "host_permissions": ["https://www.youtube.com/*", "https://open.spotify.com/*"],
+  "permissions": ["declarativeNetRequestWithHostAccess", "browsingData"],
+  "host_permissions": ["https://*.youtube.com/*", "https://*.spotify.com/*"],
   "background": { "service_worker": "background.js" },
-  "action": { "default_title": "Cambiar entre YouTube y Spotify" },
+  "action": { "default_title": "Abrir YouTube + Spotify" },
   "commands": { "_execute_action": { "suggested_key": { "default": "Alt+Q" } } },
   "content_scripts": [
-    { "matches": ["https://www.youtube.com/*", "https://open.spotify.com/*"], "js": ["hook.js"], "run_at": "document_start", "world": "MAIN" },
-    { "matches": ["https://www.youtube.com/*", "https://open.spotify.com/*"], "js": ["buttons.js"], "run_at": "document_end" }
+    { "matches": ["https://www.youtube.com/*", "https://open.spotify.com/*"], "js": ["hook.js"], "run_at": "document_start", "world": "MAIN", "all_frames": true }
   ]
 }

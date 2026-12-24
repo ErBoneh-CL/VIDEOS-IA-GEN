@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>YouTube + Spotify</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-view="both">
+<header>
+  <button type="button" class="login" data-login="youtube">Iniciar sesión en YouTube</button>
+  <div class="views" role="group" aria-label="Qué se ve">
+    <button type="button" data-view="youtube">YouTube</button>
+    <button type="button" data-view="both">Ambos</button>
+    <button type="button" data-view="spotify">Spotify</button>
+  </div>
+  <button type="button" class="login" data-login="spotify">Iniciar sesión en Spotify</button>
+</header>
+<main>
+  <iframe id="youtube" title="YouTube" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"></iframe>
+  <div id="divider" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Ajustar tamaño" aria-valuemin="20" aria-valuemax="80"></div>
+  <div id="spotify-pane"><iframe id="spotify" title="Spotify" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"></iframe></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
