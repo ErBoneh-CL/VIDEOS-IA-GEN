@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="16dp" android:fitsSystemWindows="true">
+    <Button android:id="@+id/youtube" style="@style/Big" android:text="YouTube" android:backgroundTint="#FF5A52" />
+    <Button android:id="@+id/both" style="@style/Big" android:text="Ambos" android:backgroundTint="#EEF0F3" />
+    <Button android:id="@+id/spotify" style="@style/Big" android:text="Spotify" android:backgroundTint="#1ED760" />
+</LinearLayout>

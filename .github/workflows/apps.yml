@@ -1,0 +1,51 @@
+name: Apps
+on:
+  push:
+    paths: ['windows/**', 'android/**', 'tests/**', '.github/workflows/apps.yml']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: dotnet build windows -c Release --nologo
+      - run: npm install --no-save --prefix tests playwright-core@1.56.0
+      - name: Abrir el .exe solo y comprobarlo con las webs reales
+        env:
+          WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: --remote-debugging-port=9222
+        run: |
+          mkdir out
+          copy windows/bin/Release/net48/YouTubeSpotify.exe out/
+          $p = Start-Process out/YouTubeSpotify.exe -PassThru
+          Start-Sleep 30
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $i = New-Object Drawing.Bitmap $b.Width, $b.Height
+          [Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $i.Size)
+          $i.Save("$pwd/out/windows.png")
+          if ($p.HasExited) { throw "La app se ha cerrado" }
+          node tests/windows.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: windows, path: out }
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-35" "build-tools;35.0.0" >/dev/null
+          android/build.sh && tests/stub/build.sh
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          script: bash tests/android.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: android, path: out }
