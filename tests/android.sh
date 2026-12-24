@@ -14,6 +14,8 @@ adb shell input tap $((W/2)) $((H/2)); sleep 8
 adb exec-out screencap -p > out/2-ambos.png
 adb logcat -d -b crash > out/crash.txt
 adb shell dumpsys activity activities > out/activities.txt
-grep -E 'ResumedActivity|visible=true.*(youtube|spotify)|mode=multi-window' out/activities.txt | head
-V=$(adb shell dumpsys window windows | grep -B0 -A40 -E 'Window #.*(youtube|spotify)' | grep -E 'Window #|isVisible=' ); echo "$V"
-[ "$(adb shell dumpsys activity activities | grep -E 'topResumedActivity|ResumedActivity' | grep -oE 'com\.(google\.android\.youtube|spotify\.music)' | sort -u | wc -l)" = 2 ] && echo OK
+grep 'type=standard' out/activities.txt
+for a in com.google.android.youtube com.spotify.music; do
+  grep "type=standard.*:$a .*visible=true.*mode=multi-window" out/activities.txt >/dev/null || { echo "$a no está visible"; exit 1; }
+done
+echo OK

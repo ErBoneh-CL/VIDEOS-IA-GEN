@@ -25,6 +25,11 @@ jobs:
           $i = New-Object Drawing.Bitmap $b.Width, $b.Height
           [Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $i.Size)
           $i.Save("$pwd/out/windows.png")
+          # Miniatura en el registro
+          $t = New-Object Drawing.Bitmap $i, 900, ([int](900 * $b.Height / $b.Width))
+          $t.Save("$pwd/mini.jpg", [Drawing.Imaging.ImageFormat]::Jpeg)
+          "IMG:windows:" + [Convert]::ToBase64String([IO.File]::ReadAllBytes("$pwd/mini.jpg"))
+          Get-Process | Where-Object { $_.MainWindowTitle -or $_.Name -like 'msedgeweb*' } | Format-Table Name, MainWindowTitle | Out-String
           if ($p.HasExited) { throw "La app se ha cerrado" }
           node tests/windows.js
       - uses: actions/upload-artifact@v4
@@ -45,7 +50,7 @@ jobs:
           api-level: 34
           arch: x86_64
           profile: pixel_6
-          script: bash tests/android.sh
+          script: bash tests/android.sh && for i in 1-inicio 2-ambos; do echo "IMG:$i:$(convert out/$i.png -resize 360x -quality 70 jpg:- | base64 -w0)"; done
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: android, path: out }
