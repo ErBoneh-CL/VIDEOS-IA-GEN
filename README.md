@@ -4,6 +4,10 @@ Una sola página para alternar entre YouTube y Spotify. Al cambiar, se pausa uno
 
 ## Usar
 
+En Windows: descomprime la carpeta y haz doble clic en `Abrir.bat`.
+
+En Mac o Linux:
+
 ```bash
 python3 -m http.server 8000
 ```
