@@ -13,13 +13,11 @@ jobs:
       - run: dotnet build windows -c Release --nologo
       - run: npm install --no-save --prefix tests playwright-core@1.56.0
       - name: Abrir el .exe solo y comprobarlo con las webs reales
-        env:
-          WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: --remote-debugging-port=9222
         run: |
           mkdir out
           copy windows/bin/Release/net48/YouTubeSpotify.exe out/
-          $p = Start-Process out/YouTubeSpotify.exe -PassThru
-          Start-Sleep 30
+          $p = Start-Process out/YouTubeSpotify.exe --remote-debugging-port=9222 -PassThru
+          Start-Sleep 25
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
           $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds
           $i = New-Object Drawing.Bitmap $b.Width, $b.Height

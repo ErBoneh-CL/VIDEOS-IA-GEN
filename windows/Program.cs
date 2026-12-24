@@ -108,7 +108,8 @@ class MainForm : Form
         {
             CoreWebView2Environment.SetLoaderDllFolderPath(Program.Data);
             // La sesión de YouTube y Spotify se guarda aquí
-            var env = await CoreWebView2Environment.CreateAsync(null, Path.Combine(Program.Data, "Perfil"));
+            var debug = Array.Find(Environment.GetCommandLineArgs(), a => a.StartsWith("--remote-debugging-port=")); // solo para las pruebas
+            var env = await CoreWebView2Environment.CreateAsync(null, Path.Combine(Program.Data, "Perfil"), new CoreWebView2EnvironmentOptions(debug));
             var hook = System.Text.Encoding.UTF8.GetString(Program.Resource("hook.js"));
             await Task.WhenAll(
                 Open(youtube, spotify, env, hook, "https://www.youtube.com/"),
