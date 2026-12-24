@@ -48,7 +48,7 @@ jobs:
           api-level: 34
           arch: x86_64
           profile: pixel_6
-          script: bash tests/android.sh && for i in 1-inicio 2-ambos; do echo "IMG:$i:$(convert out/$i.png -resize 360x -quality 70 jpg:- | base64 -w0)"; done
+          script: bash tests/android.sh && for i in 1-inicio 2-ambos; do echo "IMG:$i:$(base64 -w0 out/$i.png)"; done
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: android, path: out }
